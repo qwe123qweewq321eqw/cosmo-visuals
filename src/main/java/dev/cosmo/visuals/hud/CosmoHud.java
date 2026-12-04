@@ -4,7 +4,6 @@ import dev.cosmo.visuals.Config;
 import dev.cosmo.visuals.CosmoVisualsClient;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements;
-import net.minecraft.Util;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -24,7 +23,7 @@ public final class CosmoHud {
     // own FPS counter (no dependency on internal Minecraft fields)
     private static int frames;
     private static int fps;
-    private static long fpsWindowStart = Util.getMillis();
+    private static long fpsWindowStart = System.currentTimeMillis();
 
     private CosmoHud() {}
 
@@ -37,7 +36,7 @@ public final class CosmoHud {
     }
 
     public static void onHit(boolean kill) {
-        lastHitMs = Util.getMillis();
+        lastHitMs = System.currentTimeMillis();
         lastWasKill = kill;
     }
 
@@ -50,7 +49,7 @@ public final class CosmoHud {
         Config c = Config.get();
         int cx = mc.getWindow().getGuiScaledWidth() / 2;
         int cy = mc.getWindow().getGuiScaledHeight() / 2;
-        long now = Util.getMillis();
+        long now = System.currentTimeMillis();
 
         int style = Math.floorMod(c.crosshair, CROSSHAIR_NAMES.length);
         switch (style) {
@@ -121,7 +120,7 @@ public final class CosmoHud {
         Minecraft mc = Minecraft.getInstance();
         Config c = Config.get();
 
-        long now = Util.getMillis();
+        long now = System.currentTimeMillis();
         frames++;
         if (now - fpsWindowStart >= 1000) {
             fps = frames;
