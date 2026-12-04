@@ -1,0 +1,24 @@
+{
+	"schemaVersion": 1,
+	"id": "cosmovisuals",
+	"version": "${version}",
+	"name": "Cosmo Visuals",
+	"description": "Light, original client-side visuals: hit and kill effects, trails, aura, animated crosshair and HUD. Built to be cheap on FPS.",
+	"authors": [
+		"Cosmo"
+	],
+	"license": "MIT",
+	"icon": "assets/cosmovisuals/icon.png",
+	"environment": "client",
+	"entrypoints": {
+		"client": [
+			"dev.cosmo.visuals.CosmoVisualsClient"
+		]
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.2",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}
